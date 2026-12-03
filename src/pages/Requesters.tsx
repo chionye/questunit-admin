@@ -45,9 +45,10 @@ function StatusBadge({ status }: { status: string }) {
     active: 'success',
     pending: 'warning',
     suspended: 'danger',
+    pending_deletion: 'warning',
     rejected: 'danger',
   };
-  return <Badge variant={variants[status] ?? 'default'}>{status}</Badge>;
+  return <Badge variant={variants[status] ?? 'default'}>{status === 'pending_deletion' ? 'deletion scheduled' : status}</Badge>;
 }
 
 function VerificationLevelBadge({ onboardingStep, isOnboardingComplete }: { onboardingStep?: string | null; isOnboardingComplete?: boolean }) {
@@ -172,6 +173,7 @@ export function RequestersPage() {
           <option value="pending">Pending</option>
           <option value="active">Active</option>
           <option value="suspended">Suspended</option>
+          <option value="pending_deletion">Deletion scheduled</option>
         </select>
       </div>
 
