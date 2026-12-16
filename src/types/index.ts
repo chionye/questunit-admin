@@ -89,7 +89,7 @@ export interface RequesterUser {
     country: string | null;
   } | null;
   Documents?: RequesterDocument[];
-  Wallet?: { balance: number; taskBalance?: number } | null;
+  Wallet?: { balance: number | string; taskBalance?: number | string; commissionOwed?: number | string } | null;
   UserServices?: RendererUserService[];
   serviceCounts?: { completed: number; cancelled: number; pending: number };
 }
@@ -637,4 +637,21 @@ export interface CreditBankTransferResult {
   walletId?: number;
   amount?: number;
   commissionPaid?: number;
+}
+
+export interface WalletAdjustment {
+  id: number;
+  type: 'credit' | 'debit';
+  amount: number;
+  reason: string;
+  adminId: number | null;
+  balanceAfter: number | null;
+  createdAt: string;
+}
+
+export interface WalletAdjustmentResult {
+  balance: number;
+  transactionId: number;
+  type: 'credit' | 'debit';
+  amount: number;
 }

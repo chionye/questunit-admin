@@ -41,6 +41,8 @@ import type {
   UpdateAppVersionRequest,
   BankTransfer,
   CreditBankTransferResult,
+  WalletAdjustment,
+  WalletAdjustmentResult,
 } from '../types';
 
 // Auth
@@ -375,4 +377,11 @@ export const bankTransfersApi = {
     api.get<ApiResponse<{ days: number; transfers: BankTransfer[] }>>('/admin/bank-transfers', { params: { days } }),
   credit: (reference: string) =>
     api.post<ApiResponse<CreditBankTransferResult>>('/admin/bank-transfers/credit', { reference }),
+};
+
+export const walletAdjustmentsApi = {
+  list: (userId: string) =>
+    api.get<ApiResponse<WalletAdjustment[]>>(`/admin/users/${userId}/wallet-adjustments`),
+  create: (userId: string, data: { type: 'credit' | 'debit'; amount: number; reason: string }) =>
+    api.post<ApiResponse<WalletAdjustmentResult>>(`/admin/users/${userId}/wallet-adjustments`, data),
 };

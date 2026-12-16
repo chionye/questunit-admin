@@ -22,6 +22,7 @@ import { Separator } from '@/components/ui/separator';
 import type { RequesterUser } from '@/types';
 import { apiErrorMessage } from '@/lib/utils';
 import { ID_DOCUMENT_TYPES } from '@/lib/documents';
+import { WalletAdjuster } from '@/components/WalletAdjuster';
 
 function TableSkeletonLoader() {
   return (
@@ -312,7 +313,7 @@ export function RequestersPage() {
 
       {/* View Dialog */}
       <Dialog open={actionType === 'view' && !!selectedUser} onOpenChange={closeModal}>
-        <DialogContent className="sm:max-w-[580px]">
+        <DialogContent className="sm:max-w-[580px] max-h-[85vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle>Requester Details</DialogTitle>
             <DialogDescription>Identity and account information</DialogDescription>
@@ -344,6 +345,15 @@ export function RequestersPage() {
                 <DetailRow label="City" value={selectedUser.UserProfile?.city} />
                 <DetailRow label="Status" value={selectedUser.status} />
               </div>
+              <Separator />
+              <WalletAdjuster
+                userId={selectedUser.id}
+                balance={Number(selectedUser.Wallet?.balance ?? 0)}
+                commissionOwed={Number(selectedUser.Wallet?.commissionOwed ?? 0)}
+                onBalanceChange={(balance) =>
+                  setSelectedUser((u) => (u ? { ...u, Wallet: { ...(u.Wallet ?? {}), balance } } : u))
+                }
+              />
               <Separator />
               <div>
                 <span className="text-sm font-medium text-gray-500">NIN</span>

@@ -23,6 +23,7 @@ import { Separator } from '@/components/ui/separator';
 import type { RequesterUser } from '@/types';
 import { apiErrorMessage } from '@/lib/utils';
 import { docLabel, ID_DOCUMENT_TYPES, onboardingLabel } from '@/lib/documents';
+import { WalletAdjuster } from '@/components/WalletAdjuster';
 
 function SkeletonLoader() {
   return (
@@ -329,6 +330,15 @@ export function UsersPage() {
                 <DetailRow label="State" value={selectedUser.UserProfile?.state} />
                 <DetailRow label="Country" value={selectedUser.UserProfile?.country} />
               </div>
+              <Separator />
+              <WalletAdjuster
+                userId={selectedUser.id}
+                balance={Number(selectedUser.Wallet?.balance ?? 0)}
+                commissionOwed={Number(selectedUser.Wallet?.commissionOwed ?? 0)}
+                onBalanceChange={(balance) =>
+                  setSelectedUser((u) => (u ? { ...u, Wallet: { ...(u.Wallet ?? {}), balance } } : u))
+                }
+              />
               <Separator />
               <div>
                 <h4 className="text-sm font-semibold text-gray-700 mb-2">Service Activity</h4>
