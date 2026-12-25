@@ -23,6 +23,7 @@ import type { RequesterUser } from '@/types';
 import { apiErrorMessage } from '@/lib/utils';
 import { ID_DOCUMENT_TYPES } from '@/lib/documents';
 import { WalletAdjuster } from '@/components/WalletAdjuster';
+import { SendUserNotification } from '@/components/SendUserNotification';
 
 function TableSkeletonLoader() {
   return (
@@ -352,6 +353,14 @@ export function RequestersPage() {
                 commissionOwed={Number(selectedUser.Wallet?.commissionOwed ?? 0)}
                 onBalanceChange={(balance) =>
                   setSelectedUser((u) => (u ? { ...u, Wallet: { ...(u.Wallet ?? {}), balance } } : u))
+                }
+              />
+              <Separator />
+              <SendUserNotification
+                userId={selectedUser.id}
+                name={
+                  [selectedUser.UserProfile?.firstName, selectedUser.UserProfile?.lastName].filter(Boolean).join(' ') ||
+                  'this user'
                 }
               />
               <Separator />

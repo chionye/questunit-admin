@@ -353,12 +353,37 @@ export const emailsApi = {
 };
 
 // App Versions
-export type PushAudience = 'all' | 'requesters' | 'renderers';
-export interface PushResult { audience: PushAudience; users: number; withApp: number; sent: number; failed: number }
+export type PushAudience =
+  | 'all'
+  | 'requesters'
+  | 'renderers'
+  | 'users'
+  | 'service_renderers'
+  | 'online_renderers'
+  | 'unapproved_renderers'
+  | 'inactive';
+export type PushRole = 'all' | 'requesters' | 'renderers';
+export interface PushTarget {
+  audience: PushAudience;
+  userIds?: number[];
+  serviceIds?: number[];
+  approvedOnly?: boolean;
+  role?: PushRole;
+  inactiveDays?: number;
+}
+export interface PushPreview { audience: PushAudience; users: number; withApp: number }
+export interface PushResult extends PushPreview { sent: number; failed: number }
 
 export const pushNotificationsApi = {
-  send: (data: { audience: PushAudience; title: string; body: string }) =>
+  send: (data: PushTarget & { title: string; body: string }) =>
     api.post<ApiResponse<PushResult>>('/admin/notifications/push', data),
+  preview: (data: PushTarget) =>
+    api.post<ApiResponse<PushPreview>>('/admin/notifications/push/preview', data),
+  // Anyone, in either app, for picking who gets a message.
+  searchUsers: (search: string) =>
+    api.get<ApiResponse<RequesterUser[]>>(
+      `/admin/users?${new URLSearchParams({ search, limit: '10' }).toString()}`,
+    ),
 };
 
 export const appVersionsApi = {
